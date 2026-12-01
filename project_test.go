@@ -86,11 +86,38 @@ func TestProjectUpdateWithOptionalParams(t *testing.T) {
 				MaxResolution:        chunkify.AssetDefaultsMaxResolution1080p,
 				MinResolution:        chunkify.AssetDefaultsMinResolutionAuto,
 				PathTemplate:         chunkify.String("videos/{metadata.VideoID}"),
-				PreviewEnabled:       chunkify.Bool(true),
+				PublicPlayback:       chunkify.Bool(true),
 			},
 			DefaultWorkflowID: chunkify.String("x"),
 			Name:              chunkify.String("name"),
-			StorageID:         chunkify.String("xxxx"),
+			PlayerAppearance: chunkify.PlayerAppearanceParams{
+				Brand: chunkify.PlayerAppearanceParamsBrand{
+					ImageURL: "data:image/png;base64,iVBORw0KGgo...",
+					Label:    chunkify.String("Site"),
+					LinkURL:  chunkify.String("https://www.site.com"),
+				},
+				Dark: chunkify.PlayerPaletteParams{
+					Accent:    "#16a34a",
+					Primary:   "#ffffff",
+					Secondary: "#00000000",
+				},
+				HiddenControls: []chunkify.PlayerControl{chunkify.PlayerControlCaptions},
+				Light: chunkify.PlayerPaletteParams{
+					Accent:    "#16a34a",
+					Primary:   "#ffffff",
+					Secondary: "#00000000",
+				},
+				Mode: chunkify.PlayerThemeModeAuto,
+				Watermark: chunkify.PlayerAppearanceParamsWatermark{
+					ImageURL: "data:image/png;base64,iVBORw0KGgo...",
+					Autohide: chunkify.Bool(true),
+					Offset:   chunkify.Float(0),
+					Opacity:  chunkify.Float(0),
+					Position: "top-left",
+					Size:     chunkify.Float(1),
+				},
+			},
+			StorageID: chunkify.String("xxxx"),
 		},
 	)
 	if err != nil {
