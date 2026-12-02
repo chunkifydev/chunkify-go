@@ -123,20 +123,20 @@ func (r *UploadService) Delete(ctx context.Context, uploadID string, opts ...opt
 // body; multipart Uploads send every part number and storage ETag. Chunkify
 // verifies the assembled object and atomically creates the Source and optional
 // Asset. An Asset destination conflict returns 409 and fails the Upload without
-// committing Source, Asset, or usage changes. Valid retries return 204 without
-// duplicate side effects. Retry network errors, 429, and 5xx responses with
-// bounded backoff.
-func (r *UploadService) Complete(ctx context.Context, token string, body UploadCompleteParams, opts ...option.RequestOption) (err error) {
+// committing Source, Asset, or usage changes. Returns the completed Upload's id
+// with the created source_id and, when requested, asset_id. Valid retries return
+// the same response without duplicate side effects. Retry network errors, 429, and
+// 5xx responses with bounded backoff.
+func (r *UploadService) Complete(ctx context.Context, token string, body UploadCompleteParams, opts ...option.RequestOption) (res *UploadCompleteResponse, err error) {
 	var preClientOpts = []option.RequestOption{requestconfig.WithSecurity(requestconfig.Security{})}
 	opts = slices.Concat(preClientOpts, r.Options, opts)
-	opts = append([]option.RequestOption{option.WithHeader("Accept", "*/*")}, opts...)
 	if token == "" {
 		err = errors.New("missing required token parameter")
-		return err
+		return nil, err
 	}
 	path := fmt.Sprintf("uploads/completion/%s", token)
-	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, nil, opts...)
-	return err
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
+	return res, err
 }
 
 type Upload struct {
@@ -250,6 +250,35 @@ const (
 	UploadUploadModeMultipart UploadUploadMode = "multipart"
 )
 
+// UploadCompletion identifies a completed Upload and the media it created. Read
+// the Upload with its id for the remaining fields.
+type UploadCompletion struct {
+	// Id is the identifier of the completed Upload
+	ID string `json:"id" api:"required"`
+	// SourceId is the id of the Source created from the Upload
+	SourceID string `json:"source_id" api:"required"`
+	// Status is always "completed"
+	Status constant.Completed `json:"status" default:"completed"`
+	// AssetId is the id of the Asset created from the Upload. Present when the Upload
+	// was created with create_asset, until that Asset is deleted.
+	AssetID string `json:"asset_id"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		ID          respjson.Field
+		SourceID    respjson.Field
+		Status      respjson.Field
+		AssetID     respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r UploadCompletion) RawJSON() string { return r.JSON.raw }
+func (r *UploadCompletion) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
 type UploadCreateStorageParams struct {
 	// Storage belonging to this Project. Omit to use the Project default.
 	ID param.Opt[string] `json:"id,omitzero"`
@@ -329,6 +358,26 @@ type UploadMultipartSignedPart struct {
 // Returns the unmodified JSON received from the API
 func (r UploadMultipartSignedPart) RawJSON() string { return r.JSON.raw }
 func (r *UploadMultipartSignedPart) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type UploadCompleteResponse struct {
+	// Data contains the completed Upload
+	Data UploadCompletion `json:"data" api:"required"`
+	// Status indicates the response status "success"
+	Status constant.Success `json:"status" default:"success"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Data        respjson.Field
+		Status      respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r UploadCompleteResponse) RawJSON() string { return r.JSON.raw }
+func (r *UploadCompleteResponse) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 

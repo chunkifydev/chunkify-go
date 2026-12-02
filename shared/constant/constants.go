@@ -23,6 +23,7 @@ type Aws string                   // Always "aws"
 type Caption string               // Always "caption"
 type Chunkify string              // Always "chunkify"
 type Cloudflare string            // Always "cloudflare"
+type Completed string             // Always "completed"
 type CreateCaption string         // Always "create_caption"
 type CreateStaticRendition string // Always "create_static_rendition"
 type CreateThumbnails string      // Always "create_thumbnails"
@@ -51,6 +52,7 @@ func (c Aws) Default() Aws                                     { return "aws" }
 func (c Caption) Default() Caption                             { return "caption" }
 func (c Chunkify) Default() Chunkify                           { return "chunkify" }
 func (c Cloudflare) Default() Cloudflare                       { return "cloudflare" }
+func (c Completed) Default() Completed                         { return "completed" }
 func (c CreateCaption) Default() CreateCaption                 { return "create_caption" }
 func (c CreateStaticRendition) Default() CreateStaticRendition { return "create_static_rendition" }
 func (c CreateThumbnails) Default() CreateThumbnails           { return "create_thumbnails" }
@@ -79,6 +81,7 @@ func (c Aws) MarshalJSON() ([]byte, error)                   { return marshalStr
 func (c Caption) MarshalJSON() ([]byte, error)               { return marshalString(c) }
 func (c Chunkify) MarshalJSON() ([]byte, error)              { return marshalString(c) }
 func (c Cloudflare) MarshalJSON() ([]byte, error)            { return marshalString(c) }
+func (c Completed) MarshalJSON() ([]byte, error)             { return marshalString(c) }
 func (c CreateCaption) MarshalJSON() ([]byte, error)         { return marshalString(c) }
 func (c CreateStaticRendition) MarshalJSON() ([]byte, error) { return marshalString(c) }
 func (c CreateThumbnails) MarshalJSON() ([]byte, error)      { return marshalString(c) }
