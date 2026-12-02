@@ -150,7 +150,7 @@ func TestUploadCompleteWithOptionalParams(t *testing.T) {
 		option.WithProjectAccessToken("My Project Access Token"),
 		option.WithTeamAccessToken("My Team Access Token"),
 	)
-	err := client.Uploads.Complete(
+	_, err := client.Uploads.Complete(
 		context.TODO(),
 		"token",
 		chunkify.UploadCompleteParams{
