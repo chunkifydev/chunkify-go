@@ -91,7 +91,7 @@ func TestProjectUpdateWithOptionalParams(t *testing.T) {
 			DefaultWorkflowID: chunkify.String("x"),
 			Name:              chunkify.String("name"),
 			PlayerAppearance: chunkify.PlayerAppearanceParams{
-				Brand: chunkify.PlayerAppearanceParamsBrand{
+				Brand: chunkify.PlayerBrandParams{
 					ImageURL: "data:image/png;base64,iVBORw0KGgo...",
 					Label:    chunkify.String("Site"),
 					LinkURL:  chunkify.String("https://www.site.com"),
@@ -108,12 +108,12 @@ func TestProjectUpdateWithOptionalParams(t *testing.T) {
 					Secondary: "#00000000",
 				},
 				Mode: chunkify.PlayerThemeModeAuto,
-				Watermark: chunkify.PlayerAppearanceParamsWatermark{
+				Watermark: chunkify.PlayerWatermarkParams{
 					ImageURL: "data:image/png;base64,iVBORw0KGgo...",
 					Autohide: chunkify.Bool(true),
 					Offset:   chunkify.Float(0),
 					Opacity:  chunkify.Float(0),
-					Position: "top-left",
+					Position: chunkify.PlayerWatermarkPositionTopLeft,
 					Size:     chunkify.Float(1),
 				},
 			},

@@ -129,10 +129,10 @@ type PlayerAppearance struct {
 	Mode PlayerThemeMode `json:"mode" api:"required"`
 	// Brand specifies the logo shown in the control bar. Omitted when the Project has
 	// none.
-	Brand PlayerAppearanceBrand `json:"brand"`
+	Brand PlayerBrand `json:"brand"`
 	// Watermark specifies the logo shown over the video. Omitted when the Project has
 	// none.
-	Watermark PlayerAppearanceWatermark `json:"watermark"`
+	Watermark PlayerWatermark `json:"watermark"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Dark           respjson.Field
@@ -152,9 +152,38 @@ func (r *PlayerAppearance) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
-// Brand specifies the logo shown in the control bar. Omitted when the Project has
-// none.
-type PlayerAppearanceBrand struct {
+type PlayerAppearanceParams struct {
+	// Brand specifies a logo shown in the control bar. Omit for no logo.
+	Brand PlayerBrandParams `json:"brand,omitzero"`
+	// Dark specifies the player colours in dark mode. Omit to use the default dark
+	// colours.
+	Dark PlayerPaletteParams `json:"dark,omitzero"`
+	// HiddenControls lists the player buttons to hide. Defaults to ["pip"]. Other
+	// buttons appear when the browser and video support them.
+	HiddenControls []PlayerControl `json:"hidden_controls,omitzero"`
+	// Light specifies the player colours in light mode. Omit to use the default light
+	// colours.
+	Light PlayerPaletteParams `json:"light,omitzero"`
+	// Mode specifies which palette the player uses. auto follows the viewer's system
+	// setting. An embed can override it with its theme URL parameter. Defaults to
+	// auto.
+	//
+	// Any of "auto", "light", "dark".
+	Mode PlayerThemeMode `json:"mode,omitzero"`
+	// Watermark specifies a logo shown over the video. Omit for no watermark.
+	Watermark PlayerWatermarkParams `json:"watermark,omitzero"`
+	paramObj
+}
+
+func (r PlayerAppearanceParams) MarshalJSON() (data []byte, err error) {
+	type shadow PlayerAppearanceParams
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+func (r *PlayerAppearanceParams) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type PlayerBrand struct {
 	// ImageUrl specifies the URL of the control-bar logo, served by Chunkify's CDN.
 	ImageURL string `json:"image_url" api:"required"`
 	// Label specifies the logo's accessible name. Omitted when not set.
@@ -173,83 +202,13 @@ type PlayerAppearanceBrand struct {
 }
 
 // Returns the unmodified JSON received from the API
-func (r PlayerAppearanceBrand) RawJSON() string { return r.JSON.raw }
-func (r *PlayerAppearanceBrand) UnmarshalJSON(data []byte) error {
+func (r PlayerBrand) RawJSON() string { return r.JSON.raw }
+func (r *PlayerBrand) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
-// Watermark specifies the logo shown over the video. Omitted when the Project has
-// none.
-type PlayerAppearanceWatermark struct {
-	// Autohide specifies whether the watermark hides with the player controls.
-	Autohide bool `json:"autohide" api:"required"`
-	// ImageUrl specifies the URL of the watermark image, served by Chunkify's CDN.
-	ImageURL string `json:"image_url" api:"required"`
-	// Offset specifies the watermark's distance from its corner, as a percentage of
-	// the player's smaller side.
-	Offset float64 `json:"offset" api:"required"`
-	// Opacity specifies the watermark's opacity, from 0 to 1.
-	Opacity float64 `json:"opacity" api:"required"`
-	// Position specifies the corner that holds the watermark.
-	//
-	// Any of "top-left", "top-right", "bottom-left", "bottom-right".
-	Position string `json:"position" api:"required"`
-	// Size specifies the watermark's size, as a percentage of its default size.
-	Size float64 `json:"size" api:"required"`
-	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
-	JSON struct {
-		Autohide    respjson.Field
-		ImageURL    respjson.Field
-		Offset      respjson.Field
-		Opacity     respjson.Field
-		Position    respjson.Field
-		Size        respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
-	} `json:"-"`
-}
-
-// Returns the unmodified JSON received from the API
-func (r PlayerAppearanceWatermark) RawJSON() string { return r.JSON.raw }
-func (r *PlayerAppearanceWatermark) UnmarshalJSON(data []byte) error {
-	return apijson.UnmarshalRoot(data, r)
-}
-
-type PlayerAppearanceParams struct {
-	// Brand specifies a logo shown in the control bar. Omit for no logo.
-	Brand PlayerAppearanceParamsBrand `json:"brand,omitzero"`
-	// Dark specifies the player colours in dark mode. Omit to use the default dark
-	// colours.
-	Dark PlayerPaletteParams `json:"dark,omitzero"`
-	// HiddenControls lists the player buttons to hide. Defaults to ["pip"]. Other
-	// buttons appear when the browser and video support them.
-	HiddenControls []PlayerControl `json:"hidden_controls,omitzero"`
-	// Light specifies the player colours in light mode. Omit to use the default light
-	// colours.
-	Light PlayerPaletteParams `json:"light,omitzero"`
-	// Mode specifies which palette the player uses. auto follows the viewer's system
-	// setting. An embed can override it with its theme URL parameter. Defaults to
-	// auto.
-	//
-	// Any of "auto", "light", "dark".
-	Mode PlayerThemeMode `json:"mode,omitzero"`
-	// Watermark specifies a logo shown over the video. Omit for no watermark.
-	Watermark PlayerAppearanceParamsWatermark `json:"watermark,omitzero"`
-	paramObj
-}
-
-func (r PlayerAppearanceParams) MarshalJSON() (data []byte, err error) {
-	type shadow PlayerAppearanceParams
-	return param.MarshalObject(r, (*shadow)(&r))
-}
-func (r *PlayerAppearanceParams) UnmarshalJSON(data []byte) error {
-	return apijson.UnmarshalRoot(data, r)
-}
-
-// Brand specifies a logo shown in the control bar. Omit for no logo.
-//
 // The property ImageURL is required.
-type PlayerAppearanceParamsBrand struct {
+type PlayerBrandParams struct {
 	// ImageUrl specifies the control-bar logo. Send a data:image/png, data:image/webp
 	// or data:image/jpeg base64 URL to upload a new image, up to 256 KB and 2048
 	// pixels on each side. Send the current image_url to keep the saved image.
@@ -262,54 +221,12 @@ type PlayerAppearanceParamsBrand struct {
 	paramObj
 }
 
-func (r PlayerAppearanceParamsBrand) MarshalJSON() (data []byte, err error) {
-	type shadow PlayerAppearanceParamsBrand
+func (r PlayerBrandParams) MarshalJSON() (data []byte, err error) {
+	type shadow PlayerBrandParams
 	return param.MarshalObject(r, (*shadow)(&r))
 }
-func (r *PlayerAppearanceParamsBrand) UnmarshalJSON(data []byte) error {
+func (r *PlayerBrandParams) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
-}
-
-// Watermark specifies a logo shown over the video. Omit for no watermark.
-//
-// The property ImageURL is required.
-type PlayerAppearanceParamsWatermark struct {
-	// ImageUrl specifies the watermark image. Send a data:image/png, data:image/webp
-	// or data:image/jpeg base64 URL to upload a new image, up to 256 KB and 2048
-	// pixels on each side. Send the current image_url to keep the saved image.
-	ImageURL string `json:"image_url" api:"required"`
-	// Autohide specifies whether the watermark hides with the player controls.
-	// Defaults to false.
-	Autohide param.Opt[bool] `json:"autohide,omitzero"`
-	// Offset specifies the watermark's distance from its corner, as a percentage of
-	// the player's smaller side. From 0 to 20. Defaults to 3.
-	Offset param.Opt[float64] `json:"offset,omitzero"`
-	// Opacity specifies the watermark's opacity, from 0 (invisible) to 1 (opaque).
-	// Defaults to 1.
-	Opacity param.Opt[float64] `json:"opacity,omitzero"`
-	// Size specifies the watermark's size, as a percentage of its default size, which
-	// is 10% of the player's smaller side. For example, 50 shows it at half size and
-	// 120 at 120%. From 1 to 300. Defaults to 100.
-	Size param.Opt[float64] `json:"size,omitzero"`
-	// Position specifies the corner that holds the watermark. Defaults to top-right.
-	//
-	// Any of "top-left", "top-right", "bottom-left", "bottom-right".
-	Position string `json:"position,omitzero"`
-	paramObj
-}
-
-func (r PlayerAppearanceParamsWatermark) MarshalJSON() (data []byte, err error) {
-	type shadow PlayerAppearanceParamsWatermark
-	return param.MarshalObject(r, (*shadow)(&r))
-}
-func (r *PlayerAppearanceParamsWatermark) UnmarshalJSON(data []byte) error {
-	return apijson.UnmarshalRoot(data, r)
-}
-
-func init() {
-	apijson.RegisterFieldValidator[PlayerAppearanceParamsWatermark](
-		"position", "top-left", "top-right", "bottom-left", "bottom-right",
-	)
 }
 
 type PlayerControl string
@@ -375,6 +292,84 @@ const (
 	PlayerThemeModeAuto  PlayerThemeMode = "auto"
 	PlayerThemeModeLight PlayerThemeMode = "light"
 	PlayerThemeModeDark  PlayerThemeMode = "dark"
+)
+
+type PlayerWatermark struct {
+	// Autohide specifies whether the watermark hides with the player controls.
+	Autohide bool `json:"autohide" api:"required"`
+	// ImageUrl specifies the URL of the watermark image, served by Chunkify's CDN.
+	ImageURL string `json:"image_url" api:"required"`
+	// Offset specifies the watermark's distance from its corner, as a percentage of
+	// the player's smaller side.
+	Offset float64 `json:"offset" api:"required"`
+	// Opacity specifies the watermark's opacity, from 0 to 1.
+	Opacity float64 `json:"opacity" api:"required"`
+	// Position specifies the corner that holds the watermark.
+	//
+	// Any of "top-left", "top-right", "bottom-left", "bottom-right".
+	Position PlayerWatermarkPosition `json:"position" api:"required"`
+	// Size specifies the watermark's size, as a percentage of its default size.
+	Size float64 `json:"size" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Autohide    respjson.Field
+		ImageURL    respjson.Field
+		Offset      respjson.Field
+		Opacity     respjson.Field
+		Position    respjson.Field
+		Size        respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r PlayerWatermark) RawJSON() string { return r.JSON.raw }
+func (r *PlayerWatermark) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// The property ImageURL is required.
+type PlayerWatermarkParams struct {
+	// ImageUrl specifies the watermark image. Send a data:image/png, data:image/webp
+	// or data:image/jpeg base64 URL to upload a new image, up to 256 KB and 2048
+	// pixels on each side. Send the current image_url to keep the saved image.
+	ImageURL string `json:"image_url" api:"required"`
+	// Autohide specifies whether the watermark hides with the player controls.
+	// Defaults to false.
+	Autohide param.Opt[bool] `json:"autohide,omitzero"`
+	// Offset specifies the watermark's distance from its corner, as a percentage of
+	// the player's smaller side. From 0 to 20. Defaults to 3.
+	Offset param.Opt[float64] `json:"offset,omitzero"`
+	// Opacity specifies the watermark's opacity, from 0 (invisible) to 1 (opaque).
+	// Defaults to 1.
+	Opacity param.Opt[float64] `json:"opacity,omitzero"`
+	// Size specifies the watermark's size, as a percentage of its default size, which
+	// is 10% of the player's smaller side. For example, 50 shows it at half size and
+	// 120 at 120%. From 1 to 300. Defaults to 100.
+	Size param.Opt[float64] `json:"size,omitzero"`
+	// Position specifies the corner that holds the watermark. Defaults to top-right.
+	//
+	// Any of "top-left", "top-right", "bottom-left", "bottom-right".
+	Position PlayerWatermarkPosition `json:"position,omitzero"`
+	paramObj
+}
+
+func (r PlayerWatermarkParams) MarshalJSON() (data []byte, err error) {
+	type shadow PlayerWatermarkParams
+	return param.MarshalObject(r, (*shadow)(&r))
+}
+func (r *PlayerWatermarkParams) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+type PlayerWatermarkPosition string
+
+const (
+	PlayerWatermarkPositionTopLeft     PlayerWatermarkPosition = "top-left"
+	PlayerWatermarkPositionTopRight    PlayerWatermarkPosition = "top-right"
+	PlayerWatermarkPositionBottomLeft  PlayerWatermarkPosition = "bottom-left"
+	PlayerWatermarkPositionBottomRight PlayerWatermarkPosition = "bottom-right"
 )
 
 type Project struct {

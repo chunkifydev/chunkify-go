@@ -250,6 +250,35 @@ const (
 	UploadUploadModeMultipart UploadUploadMode = "multipart"
 )
 
+// UploadCompletion identifies a completed Upload and the media it created. Read
+// the Upload with its id for the remaining fields.
+type UploadCompletion struct {
+	// Id is the identifier of the completed Upload
+	ID string `json:"id" api:"required"`
+	// SourceId is the id of the Source created from the Upload
+	SourceID string `json:"source_id" api:"required"`
+	// Status is always "completed"
+	Status constant.Completed `json:"status" default:"completed"`
+	// AssetId is the id of the Asset created from the Upload. Present when the Upload
+	// was created with create_asset, until that Asset is deleted.
+	AssetID string `json:"asset_id"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		ID          respjson.Field
+		SourceID    respjson.Field
+		Status      respjson.Field
+		AssetID     respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r UploadCompletion) RawJSON() string { return r.JSON.raw }
+func (r *UploadCompletion) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
 type UploadCreateStorageParams struct {
 	// Storage belonging to this Project. Omit to use the Project default.
 	ID param.Opt[string] `json:"id,omitzero"`
@@ -334,7 +363,7 @@ func (r *UploadMultipartSignedPart) UnmarshalJSON(data []byte) error {
 
 type UploadCompleteResponse struct {
 	// Data contains the completed Upload
-	Data UploadCompleteResponseData `json:"data" api:"required"`
+	Data UploadCompletion `json:"data" api:"required"`
 	// Status indicates the response status "success"
 	Status constant.Success `json:"status" default:"success"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
@@ -349,34 +378,6 @@ type UploadCompleteResponse struct {
 // Returns the unmodified JSON received from the API
 func (r UploadCompleteResponse) RawJSON() string { return r.JSON.raw }
 func (r *UploadCompleteResponse) UnmarshalJSON(data []byte) error {
-	return apijson.UnmarshalRoot(data, r)
-}
-
-// Data contains the completed Upload
-type UploadCompleteResponseData struct {
-	// Id is the identifier of the completed Upload
-	ID string `json:"id" api:"required"`
-	// SourceId is the id of the Source created from the Upload
-	SourceID string `json:"source_id" api:"required"`
-	// Status is always "completed"
-	Status constant.Completed `json:"status" default:"completed"`
-	// AssetId is the id of the Asset created from the Upload. Present when the Upload
-	// was created with create_asset, until that Asset is deleted.
-	AssetID string `json:"asset_id"`
-	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
-	JSON struct {
-		ID          respjson.Field
-		SourceID    respjson.Field
-		Status      respjson.Field
-		AssetID     respjson.Field
-		ExtraFields map[string]respjson.Field
-		raw         string
-	} `json:"-"`
-}
-
-// Returns the unmodified JSON received from the API
-func (r UploadCompleteResponseData) RawJSON() string { return r.JSON.raw }
-func (r *UploadCompleteResponseData) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
