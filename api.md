@@ -239,8 +239,19 @@ Methods:
 
 # Projects
 
+Params Types:
+
+- <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#PlayerAppearanceParams">PlayerAppearanceParams</a>
+- <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#PlayerControl">PlayerControl</a>
+- <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#PlayerPaletteParams">PlayerPaletteParams</a>
+- <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#PlayerThemeMode">PlayerThemeMode</a>
+
 Response Types:
 
+- <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#PlayerAppearance">PlayerAppearance</a>
+- <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#PlayerControl">PlayerControl</a>
+- <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#PlayerPalette">PlayerPalette</a>
+- <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#PlayerThemeMode">PlayerThemeMode</a>
 - <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#Project">Project</a>
 - <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#ProjectListResponse">ProjectListResponse</a>
 
@@ -426,6 +437,7 @@ Response Types:
 - <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#Upload">Upload</a>
 - <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#UploadMultipartSession">UploadMultipartSession</a>
 - <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#UploadMultipartSignedPart">UploadMultipartSignedPart</a>
+- <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#UploadCompleteResponse">UploadCompleteResponse</a>
 
 Methods:
 
@@ -433,7 +445,7 @@ Methods:
 - <code title="get /uploads/{uploadId}">client.Uploads.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#UploadService.Get">Get</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, uploadID <a href="https://pkg.go.dev/builtin#string">string</a>) (\*<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#Upload">Upload</a>, <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
 - <code title="get /uploads">client.Uploads.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#UploadService.List">List</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, query <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#UploadListParams">UploadListParams</a>) (\*<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go/packages/pagination">pagination</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go/packages/pagination#PaginatedResults">PaginatedResults</a>[<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#Upload">Upload</a>], <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
 - <code title="delete /uploads/{uploadId}">client.Uploads.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#UploadService.Delete">Delete</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, uploadID <a href="https://pkg.go.dev/builtin#string">string</a>) <a href="https://pkg.go.dev/builtin#error">error</a></code>
-- <code title="post /uploads/completion/{token}">client.Uploads.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#UploadService.Complete">Complete</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, token <a href="https://pkg.go.dev/builtin#string">string</a>, body <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#UploadCompleteParams">UploadCompleteParams</a>) <a href="https://pkg.go.dev/builtin#error">error</a></code>
+- <code title="post /uploads/completion/{token}">client.Uploads.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#UploadService.Complete">Complete</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, token <a href="https://pkg.go.dev/builtin#string">string</a>, body <a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#UploadCompleteParams">UploadCompleteParams</a>) (\*<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go">chunkify</a>.<a href="https://pkg.go.dev/github.com/chunkifydev/chunkify-go#UploadCompleteResponse">UploadCompleteResponse</a>, <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
 
 # Webhooks
 
