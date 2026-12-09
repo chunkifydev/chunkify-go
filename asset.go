@@ -195,10 +195,11 @@ type Asset struct {
 	// Workflow actions, unknown creators, and deleted accounts.
 	CreatedByUserID string `json:"created_by_user_id"`
 	// CreatedVia specifies how the resource was created: api for API requests,
-	// dashboard for the Chunkify dashboard, mcp for MCP clients, and workflow for
-	// Workflow actions. Omitted when the creator is unknown.
+	// dashboard for the Chunkify dashboard, mcp for MCP clients, workflow for Workflow
+	// actions, and upload_link for public uploads through an upload link. Omitted when
+	// the creator is unknown.
 	//
-	// Any of "api", "dashboard", "mcp", "workflow".
+	// Any of "api", "dashboard", "mcp", "workflow", "upload_link".
 	CreatedVia shared.CreatedVia `json:"created_via"`
 	Error      AssetError        `json:"error"`
 	// When managed outputs expire, 24 hours after readiness. Omitted for
@@ -225,6 +226,11 @@ type Asset struct {
 	// Timeline thumbnails. The WebVTT file maps video timestamps to image URLs and
 	// crop coordinates.
 	TimelinePreviews AssetTimelinePreviews `json:"timeline_previews"`
+	// UploadLinkId specifies the upload link the video was uploaded through, such as
+	// from a video field in a website form. Compare it with your link's ID to check
+	// that a submitted Asset ID came from your form. Omitted for Assets created any
+	// other way, and after the link is deleted.
+	UploadLinkID string `json:"upload_link_id"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		ID                     respjson.Field
@@ -256,6 +262,7 @@ type Asset struct {
 		Size                   respjson.Field
 		SourceID               respjson.Field
 		TimelinePreviews       respjson.Field
+		UploadLinkID           respjson.Field
 		ExtraFields            map[string]respjson.Field
 		raw                    string
 	} `json:"-"`
@@ -1566,8 +1573,10 @@ type AssetListParams struct {
 	// the Project.
 	SourceID param.Opt[string] `query:"source_id,omitzero" json:"-"`
 	// Filter by output Storage ID.
-	StorageID param.Opt[string]      `query:"storage_id,omitzero" json:"-"`
-	Created   AssetListParamsCreated `query:"created,omitzero" json:"-"`
+	StorageID param.Opt[string] `query:"storage_id,omitzero" json:"-"`
+	// Filter Assets created through this upload link.
+	UploadLinkID param.Opt[string]      `query:"upload_link_id,omitzero" json:"-"`
+	Created      AssetListParamsCreated `query:"created,omitzero" json:"-"`
 	// Filter by metadata. Repeat key:value pairs to match all supplied metadata
 	// conditions.
 	Metadata []string `query:"metadata,omitzero" json:"-"`
