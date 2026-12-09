@@ -31,6 +31,7 @@ type Client struct {
 	Thumbnails    ThumbnailService
 	Tokens        TokenService
 	Transcodings  TranscodingService
+	UploadLinks   UploadLinkService
 	Uploads       UploadService
 	Webhooks      WebhookService
 	Workflows     WorkflowService
@@ -86,6 +87,7 @@ func NewClient(opts ...option.RequestOption) (r Client) {
 	r.Thumbnails = NewThumbnailService(opts...)
 	r.Tokens = NewTokenService(opts...)
 	r.Transcodings = NewTranscodingService(opts...)
+	r.UploadLinks = NewUploadLinkService(opts...)
 	r.Uploads = NewUploadService(opts...)
 	r.Webhooks = NewWebhookService(opts...)
 	r.Workflows = NewWorkflowService(opts...)
