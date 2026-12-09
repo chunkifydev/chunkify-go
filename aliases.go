@@ -63,8 +63,9 @@ const ChunkifyErrorTypeTimeout = shared.ChunkifyErrorTypeTimeout
 const ChunkifyErrorTypeCancelled = shared.ChunkifyErrorTypeCancelled
 
 // CreatedVia specifies how the resource was created: api for API requests,
-// dashboard for the Chunkify dashboard, mcp for MCP clients, and workflow for
-// Workflow actions. Omitted when the creator is unknown.
+// dashboard for the Chunkify dashboard, mcp for MCP clients, workflow for Workflow
+// actions, and upload_link for public uploads through an upload link. Omitted when
+// the creator is unknown.
 //
 // This is an alias to an internal type.
 type CreatedVia = shared.CreatedVia
@@ -80,6 +81,9 @@ const CreatedViaMcp = shared.CreatedViaMcp
 
 // Equals "workflow"
 const CreatedViaWorkflow = shared.CreatedViaWorkflow
+
+// Equals "upload_link"
+const CreatedViaUploadLink = shared.CreatedViaUploadLink
 
 // This is an alias to an internal type.
 type InstanceType = shared.InstanceType

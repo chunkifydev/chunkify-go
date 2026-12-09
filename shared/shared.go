@@ -81,15 +81,17 @@ const (
 )
 
 // CreatedVia specifies how the resource was created: api for API requests,
-// dashboard for the Chunkify dashboard, mcp for MCP clients, and workflow for
-// Workflow actions. Omitted when the creator is unknown.
+// dashboard for the Chunkify dashboard, mcp for MCP clients, workflow for Workflow
+// actions, and upload_link for public uploads through an upload link. Omitted when
+// the creator is unknown.
 type CreatedVia string
 
 const (
-	CreatedViaAPI       CreatedVia = "api"
-	CreatedViaDashboard CreatedVia = "dashboard"
-	CreatedViaMcp       CreatedVia = "mcp"
-	CreatedViaWorkflow  CreatedVia = "workflow"
+	CreatedViaAPI        CreatedVia = "api"
+	CreatedViaDashboard  CreatedVia = "dashboard"
+	CreatedViaMcp        CreatedVia = "mcp"
+	CreatedViaWorkflow   CreatedVia = "workflow"
+	CreatedViaUploadLink CreatedVia = "upload_link"
 )
 
 type InstanceType string

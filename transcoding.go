@@ -167,10 +167,11 @@ type Transcoding struct {
 	// Workflow actions, unknown creators, and deleted accounts.
 	CreatedByUserID string `json:"created_by_user_id"`
 	// CreatedVia specifies how the resource was created: api for API requests,
-	// dashboard for the Chunkify dashboard, mcp for MCP clients, and workflow for
-	// Workflow actions. Omitted when the creator is unknown.
+	// dashboard for the Chunkify dashboard, mcp for MCP clients, workflow for Workflow
+	// actions, and upload_link for public uploads through an upload link. Omitted when
+	// the creator is unknown.
 	//
-	// Any of "api", "dashboard", "mcp", "workflow".
+	// Any of "api", "dashboard", "mcp", "workflow", "upload_link".
 	CreatedVia shared.CreatedVia `json:"created_via"`
 	// DeleteAt specifies when this record is deleted: three days after its temporary
 	// output expires, otherwise when the team's data retention period ends, counted
