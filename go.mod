@@ -3,7 +3,7 @@ module github.com/chunkifydev/chunkify-go
 go 1.22
 
 require (
-	github.com/standard-webhooks/standard-webhooks/libraries v1.4.0
+	github.com/standard-webhooks/standard-webhooks/libraries v1.4.2
 	github.com/tidwall/gjson v1.18.0
 	github.com/tidwall/sjson v1.2.5
 )

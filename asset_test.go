@@ -131,13 +131,14 @@ func TestAssetListWithOptionalParams(t *testing.T) {
 			Lte:  chunkify.Int(0),
 			Sort: "asc",
 		},
-		Limit:     chunkify.Int(1),
-		Metadata:  []string{"key1:value1"},
-		Offset:    chunkify.Int(0),
-		Search:    chunkify.String("search"),
-		SourceID:  chunkify.String("x"),
-		Status:    chunkify.AssetStatusPreparing,
-		StorageID: chunkify.String("storage_id"),
+		Limit:        chunkify.Int(1),
+		Metadata:     []string{"key1:value1"},
+		Offset:       chunkify.Int(0),
+		Search:       chunkify.String("search"),
+		SourceID:     chunkify.String("x"),
+		Status:       chunkify.AssetStatusPreparing,
+		StorageID:    chunkify.String("storage_id"),
+		UploadLinkID: chunkify.String("x"),
 	})
 	if err != nil {
 		var apierr *chunkify.Error
