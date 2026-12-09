@@ -179,10 +179,11 @@ type Upload struct {
 	// Workflow actions, unknown creators, and deleted accounts.
 	CreatedByUserID string `json:"created_by_user_id"`
 	// CreatedVia specifies how the resource was created: api for API requests,
-	// dashboard for the Chunkify dashboard, mcp for MCP clients, and workflow for
-	// Workflow actions. Omitted when the creator is unknown.
+	// dashboard for the Chunkify dashboard, mcp for MCP clients, workflow for Workflow
+	// actions, and upload_link for public uploads through an upload link. Omitted when
+	// the creator is unknown.
 	//
-	// Any of "api", "dashboard", "mcp", "workflow".
+	// Any of "api", "dashboard", "mcp", "workflow", "upload_link".
 	CreatedVia shared.CreatedVia `json:"created_via"`
 	// Error message of the upload
 	Error shared.ChunkifyError `json:"error"`
@@ -491,8 +492,10 @@ type UploadListParams struct {
 	// Filter by source ID
 	SourceID param.Opt[string] `query:"source_id,omitzero" json:"-"`
 	// Filter by input Storage ID.
-	StorageID param.Opt[string]       `query:"storage_id,omitzero" json:"-"`
-	Created   UploadListParamsCreated `query:"created,omitzero" json:"-"`
+	StorageID param.Opt[string] `query:"storage_id,omitzero" json:"-"`
+	// Filter Uploads started through this upload link.
+	UploadLinkID param.Opt[string]       `query:"upload_link_id,omitzero" json:"-"`
+	Created      UploadListParamsCreated `query:"created,omitzero" json:"-"`
 	// Filter by metadata. Repeat key:value pairs to match all supplied metadata
 	// conditions.
 	Metadata []string `query:"metadata,omitzero" json:"-"`
