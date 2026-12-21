@@ -939,7 +939,7 @@ const (
 // The property ID is required.
 type TranscodingM4aAacParam struct {
 	// AudioBitrate specifies the output audio bitrate in bits per second. Defaults
-	// to 128000.
+	// to 128000. Ignored when the source has no audio.
 	AudioBitrate param.Opt[int64] `json:"audio_bitrate,omitzero"`
 	// Duration specifies the requested output length in seconds. Defaults to the
 	// remaining source duration and is capped at the source end. Audio-only output
@@ -951,13 +951,13 @@ type TranscodingM4aAacParam struct {
 	// Audio-only output must retain at least 0.001 seconds after sample rounding.
 	Seek param.Opt[float64] `json:"seek,omitzero"`
 	// AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM
-	// Opus audio uses 48000.
+	// Opus audio uses 48000. Ignored when the source has no audio.
 	//
 	// Any of 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000,
 	// 88200, 96000.
 	AudioSamplerate int64 `json:"audio_samplerate,omitzero"`
 	// Channels specifies the output channel count. Defaults to stereo. Six channels
-	// means 5.1; eight means 7.1.
+	// means 5.1; eight means 7.1. Ignored when the source has no audio.
 	//
 	// Any of 1, 2, 6, 8.
 	Channels int64 `json:"channels,omitzero"`
@@ -988,7 +988,7 @@ func init() {
 // The property ID is required.
 type TranscodingMP4Av1Param struct {
 	// AudioBitrate specifies the output audio bitrate in bits per second. Defaults
-	// to 128000.
+	// to 128000. Ignored when the source has no audio.
 	AudioBitrate param.Opt[int64] `json:"audio_bitrate,omitzero"`
 	// Bufsize specifies the video buffer size in bits, from 100000 through 50000000.
 	// H.264 and H.265 require maxrate. AV1 and VP9 require a bitrate-controlled mode.
@@ -998,8 +998,9 @@ type TranscodingMP4Av1Param struct {
 	// values: 16-35 for high quality, 35-45 for good quality, 45-63 for acceptable
 	// quality.
 	Crf param.Opt[int64] `json:"crf,omitzero"`
-	// DisableAudio omits the audio stream. Defaults to false. A source without audio
-	// produces video only.
+	// DisableAudio omits the audio stream. Defaults to false. Audio settings cannot be
+	// combined with it. A source without audio produces video only and ignores audio
+	// settings.
 	DisableAudio param.Opt[bool] `json:"disable_audio,omitzero"`
 	// DisableVideo selects an audio-only AAC M4A export. Defaults to false. The source
 	// must contain audio.
@@ -1039,13 +1040,13 @@ type TranscodingMP4Av1Param struct {
 	// even. Omitting both preserves the source dimensions rounded down to even pixels.
 	Width param.Opt[int64] `json:"width,omitzero"`
 	// AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM
-	// Opus audio uses 48000.
+	// Opus audio uses 48000. Ignored when the source has no audio.
 	//
 	// Any of 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000,
 	// 88200, 96000.
 	AudioSamplerate int64 `json:"audio_samplerate,omitzero"`
 	// Channels specifies the output channel count. Defaults to stereo. Six channels
-	// means 5.1; eight means 7.1.
+	// means 5.1; eight means 7.1. Ignored when the source has no audio.
 	//
 	// Any of 1, 2, 6, 8.
 	Channels int64 `json:"channels,omitzero"`
@@ -1161,7 +1162,7 @@ const (
 // The property ID is required.
 type TranscodingMP4H264Param struct {
 	// AudioBitrate specifies the output audio bitrate in bits per second. Defaults
-	// to 128000.
+	// to 128000. Ignored when the source has no audio.
 	AudioBitrate param.Opt[int64] `json:"audio_bitrate,omitzero"`
 	// Bufsize specifies the video buffer size in bits, from 100000 through 50000000.
 	// H.264 and H.265 require maxrate. AV1 and VP9 require a bitrate-controlled mode.
@@ -1171,8 +1172,9 @@ type TranscodingMP4H264Param struct {
 	// values: 18-28 for high quality, 23-28 for good quality, 28-35 for acceptable
 	// quality.
 	Crf param.Opt[int64] `json:"crf,omitzero"`
-	// DisableAudio omits the audio stream. Defaults to false. A source without audio
-	// produces video only.
+	// DisableAudio omits the audio stream. Defaults to false. Audio settings cannot be
+	// combined with it. A source without audio produces video only and ignores audio
+	// settings.
 	DisableAudio param.Opt[bool] `json:"disable_audio,omitzero"`
 	// DisableVideo selects an audio-only AAC M4A export. Defaults to false. The source
 	// must contain audio.
@@ -1216,13 +1218,13 @@ type TranscodingMP4H264Param struct {
 	// seeking.
 	X264Keyint param.Opt[int64] `json:"x264_keyint,omitzero"`
 	// AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM
-	// Opus audio uses 48000.
+	// Opus audio uses 48000. Ignored when the source has no audio.
 	//
 	// Any of 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000,
 	// 88200, 96000.
 	AudioSamplerate int64 `json:"audio_samplerate,omitzero"`
 	// Channels specifies the output channel count. Defaults to stereo. Six channels
-	// means 5.1; eight means 7.1.
+	// means 5.1; eight means 7.1. Ignored when the source has no audio.
 	//
 	// Any of 1, 2, 6, 8.
 	Channels int64 `json:"channels,omitzero"`
@@ -1357,7 +1359,7 @@ const (
 // The property ID is required.
 type TranscodingMP4H265Param struct {
 	// AudioBitrate specifies the output audio bitrate in bits per second. Defaults
-	// to 128000.
+	// to 128000. Ignored when the source has no audio.
 	AudioBitrate param.Opt[int64] `json:"audio_bitrate,omitzero"`
 	// Bufsize specifies the video buffer size in bits, from 100000 through 50000000.
 	// H.264 and H.265 require maxrate. AV1 and VP9 require a bitrate-controlled mode.
@@ -1367,8 +1369,9 @@ type TranscodingMP4H265Param struct {
 	// values: 18-28 for high quality, 23-28 for good quality, 28-35 for acceptable
 	// quality.
 	Crf param.Opt[int64] `json:"crf,omitzero"`
-	// DisableAudio omits the audio stream. Defaults to false. A source without audio
-	// produces video only.
+	// DisableAudio omits the audio stream. Defaults to false. Audio settings cannot be
+	// combined with it. A source without audio produces video only and ignores audio
+	// settings.
 	DisableAudio param.Opt[bool] `json:"disable_audio,omitzero"`
 	// DisableVideo selects an audio-only AAC M4A export. Defaults to false. The source
 	// must contain audio.
@@ -1412,13 +1415,13 @@ type TranscodingMP4H265Param struct {
 	// seeking.
 	X265Keyint param.Opt[int64] `json:"x265_keyint,omitzero"`
 	// AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM
-	// Opus audio uses 48000.
+	// Opus audio uses 48000. Ignored when the source has no audio.
 	//
 	// Any of 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000,
 	// 88200, 96000.
 	AudioSamplerate int64 `json:"audio_samplerate,omitzero"`
 	// Channels specifies the output channel count. Defaults to stereo. Six channels
-	// means 5.1; eight means 7.1.
+	// means 5.1; eight means 7.1. Ignored when the source has no audio.
 	//
 	// Any of 1, 2, 6, 8.
 	Channels int64 `json:"channels,omitzero"`
@@ -1590,7 +1593,7 @@ func (r *TranscodingStorage) UnmarshalJSON(data []byte) error {
 // The property ID is required.
 type TranscodingWebmVp9Param struct {
 	// AudioBitrate specifies the output audio bitrate in bits per second. Defaults
-	// to 128000.
+	// to 128000. Ignored when the source has no audio.
 	AudioBitrate param.Opt[int64] `json:"audio_bitrate,omitzero"`
 	// Bufsize specifies the video buffer size in bits, from 100000 through 50000000.
 	// H.264 and H.265 require maxrate. AV1 and VP9 require a bitrate-controlled mode.
@@ -1600,8 +1603,9 @@ type TranscodingWebmVp9Param struct {
 	// values: 18-28 for high quality, 23-28 for good quality, 28-35 for acceptable
 	// quality.
 	Crf param.Opt[int64] `json:"crf,omitzero"`
-	// DisableAudio omits the audio stream. Defaults to false. A source without audio
-	// produces video only.
+	// DisableAudio omits the audio stream. Defaults to false. Audio settings cannot be
+	// combined with it. A source without audio produces video only and ignores audio
+	// settings.
 	DisableAudio param.Opt[bool] `json:"disable_audio,omitzero"`
 	// DisableVideo selects an audio-only AAC M4A export. Defaults to false. The source
 	// must contain audio.
@@ -1644,13 +1648,13 @@ type TranscodingWebmVp9Param struct {
 	// even. Omitting both preserves the source dimensions rounded down to even pixels.
 	Width param.Opt[int64] `json:"width,omitzero"`
 	// AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM
-	// Opus audio uses 48000.
+	// Opus audio uses 48000. Ignored when the source has no audio.
 	//
 	// Any of 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000,
 	// 88200, 96000.
 	AudioSamplerate int64 `json:"audio_samplerate,omitzero"`
 	// Channels specifies the output channel count. Defaults to stereo. Six channels
-	// means 5.1; eight means 7.1.
+	// means 5.1; eight means 7.1. Ignored when the source has no audio.
 	//
 	// Any of 1, 2, 6, 8.
 	Channels int64 `json:"channels,omitzero"`
