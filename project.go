@@ -55,11 +55,11 @@ func (r *ProjectService) New(ctx context.Context, body ProjectNewParams, opts ..
 }
 
 // Retrieve a Project in your team by its ID, including its name, slug, default
-// Storage, Asset defaults, and default Workflow.
+// Storage, Asset defaults, and default Workflow. A Project token can read only its
+// own Project.
 func (r *ProjectService) Get(ctx context.Context, projectID string, opts ...option.RequestOption) (res *Project, err error) {
 	var env ProjectGetResponseEnvelope
-	var preClientOpts = []option.RequestOption{requestconfig.WithTeamAccessTokenSecurity()}
-	opts = slices.Concat(preClientOpts, r.Options, opts)
+	opts = slices.Concat(r.Options, opts)
 	if projectID == "" {
 		err = errors.New("missing required projectId parameter")
 		return nil, err
@@ -89,10 +89,10 @@ func (r *ProjectService) Update(ctx context.Context, projectID string, body Proj
 }
 
 // List the Projects in the team that owns the access token, with each Project's
-// name, slug, default Storage, and Asset defaults.
+// name, slug, default Storage, and Asset defaults. With a Project token, the list
+// contains only that token's Project.
 func (r *ProjectService) List(ctx context.Context, opts ...option.RequestOption) (res *ProjectListResponse, err error) {
-	var preClientOpts = []option.RequestOption{requestconfig.WithTeamAccessTokenSecurity()}
-	opts = slices.Concat(preClientOpts, r.Options, opts)
+	opts = slices.Concat(r.Options, opts)
 	path := "projects"
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
 	return res, err
